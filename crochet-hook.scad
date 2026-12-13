@@ -16,7 +16,7 @@ narrowing_length = 6;
 // How long the sloping section from shaft to narrowing is
 narrowing_slope = 12;
 // How much the throat narrows on each side, as a fraction of the diameter
-narrowing_ratio = 0.2;
+narrowing_ratio = 0.25;
 narrowing_depth = d * narrowing_ratio;
 /* [Thumb rest] */
 // The length of the thumb rest
