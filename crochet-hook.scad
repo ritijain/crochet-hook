@@ -96,7 +96,7 @@ module outer_shell()
         {
                 translate (v=[0, 0, length_above_grip])
                         scale([1.0, 1.0, 2.0])
-                        sphere(r = r, anglesteps = 10, sweepsteps = 10);
+                        sphere(r = r);
                 translate (v=[0, 0, -length_below_grip])
                         cylinder(r = r, h = length);
         }
@@ -106,10 +106,7 @@ module throat()
 {
         translate (v= [0 , -r/4, length_above_grip])
                 rotate(a=[270, 0, 90])
-                difference() {
-                        triangle_prism(d, 4*d, hook_lower_angle);
-                        triangle_prism(d, 4*d, hook_upper_angle);
-                }
+                triangle_prism(d, 4*d, hook_lower_angle);
 }
 
 module hook()
