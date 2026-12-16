@@ -1,6 +1,7 @@
 /* [Overall size] */
 // The diameter of the hook in mm - see http://www.karpstyles.com/crochet/hook-chart.html for US and UK sizes
-diameter = 5;
+// 3mm suits ~1.5mm thick cotton thread
+diameter = 3;
 d = diameter;
 r = diameter/2;
 length = 150; // [30:300]
@@ -9,13 +10,15 @@ length = 150; // [30:300]
 throat_angle = 10;
 hook_lower_angle = 90 - throat_angle;
 // The length of the pointy curled-over bit
-hook_length = 5;
+hook_length = 3;
+// How far the rounded tip extends above the throat, as a multiple of the radius (was 2)
+head_height_scale = 1.0;
 // How long the narrowed section at the point is
-narrowing_length = 10;
+narrowing_length = 6;
 // How long the sloping section from shaft to narrowing is
-narrowing_slope = 20;
+narrowing_slope = 12;
 // How much the throat narrows on each side, as a fraction of the diameter
-narrowing_ratio = 0.16;
+narrowing_ratio = 0.25;
 narrowing_depth = d * narrowing_ratio;
 /* [Thumb rest] */
 // The length of the thumb rest
@@ -94,8 +97,8 @@ module outer_shell()
         union()
         {
                 translate (v=[0, 0, length_above_grip])
-                        scale([1.0, 1.0, 2.0])
-                        sphere(r = r, anglesteps = 10, sweepsteps = 10);
+                        scale([1.0, 1.0, head_height_scale])
+                        sphere(r = r);
                 translate (v=[0, 0, -length_below_grip])
                         cylinder(r = r, h = length);
         }
@@ -105,10 +108,7 @@ module throat()
 {
         translate (v= [0 , -r/4, length_above_grip])
                 rotate(a=[270, 0, 90])
-                difference() {
-                        triangle_prism(d, 4*d, hook_lower_angle);
-                        triangle_prism(d, 4*d, hook_upper_angle);
-                }
+                triangle_prism(d, 4*d, hook_lower_angle);
 }
 
 module hook()
